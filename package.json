@@ -1,0 +1,36 @@
+{
+  "name": "aem-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP server for Adobe Experience Manager (AEM) local instance management",
+  "main": "build/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\"",
+    "start": "node build/index.js",
+    "dev": "tsc --watch & node --watch build/index.js",
+    "clean": "rimraf build"
+  },
+  "keywords": [
+    "mcp",
+    "aem",
+    "adobe-experience-manager",
+    "cms",
+    "development"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^0.5.0",
+    "axios": "^1.6.0",
+    "form-data": "^4.0.0",
+    "fs-extra": "^11.2.0",
+    "xml2js": "^0.6.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/fs-extra": "^11.0.0",
+    "@types/xml2js": "^0.4.0",
+    "rimraf": "^5.0.0",
+    "typescript": "^5.0.0"
+  }
+}
