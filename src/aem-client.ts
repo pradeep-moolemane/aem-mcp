@@ -1,6 +1,7 @@
 import axios, { AxiosInstance } from 'axios';
 import FormData from 'form-data';
-import * as fs from 'fs-extra';
+import * as fs from 'fs';
+import { promisify } from 'util';
 
 export interface AEMConfig {
   host: string;
@@ -103,16 +104,28 @@ export class AEMClient {
     const baseUrl = this.getBaseUrl(config);
     const authHeader = this.getAuthHeader(config);
 
-    if (!await fs.pathExists(packagePath)) {
+    const readFile = promisify(fs.readFile);
+    const access = promisify(fs.access);
+
+    try {
+      // Check if file exists
+      await access(packagePath, fs.constants.F_OK);
+    } catch (error) {
       throw new Error(`Package file not found: ${packagePath}`);
     }
 
-    const formData = new FormData();
-    formData.append('file', fs.createReadStream(packagePath));
-    formData.append('force', force.toString());
-    formData.append('install', 'true');
-
     try {
+      // Read the file as buffer instead of using createReadStream
+      const fileBuffer = await readFile(packagePath);
+      
+      const formData = new FormData();
+      formData.append('file', fileBuffer, {
+        filename: packagePath.split(/[/\\]/).pop() || 'package.zip',
+        contentType: 'application/zip'
+      });
+      formData.append('force', force.toString());
+      formData.append('install', 'true');
+
       const response = await this.axiosInstance.post(
         `${baseUrl}/crx/packmgr/service.jsp`,
         formData,
