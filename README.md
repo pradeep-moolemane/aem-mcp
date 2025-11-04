@@ -2,6 +2,10 @@
 
 A Model Context Protocol (MCP) server for Adobe Experience Manager (AEM) local instance management. This server provides tools to interact with AEM instances, manage packages, check status, and perform common development tasks.
 
+<a href="https://glama.ai/mcp/servers/@pradeep-moolemane/aem-mcp">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/@pradeep-moolemane/aem-mcp/badge" alt="AEM Server MCP server" />
+</a>
+
 ## Features
 
 The AEM MCP server provides the following tools:
